@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f5d4a" />
+    <title>测试版 — 手机端演示</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --primary: #1f5d4a;
+        --primary-dark: #154436;
+        --primary-soft: #e4f0ea;
+        --bg: #f5f0e6;
+        --card: #fffdf8;
+        --text: #17211c;
+        --muted: #5a6b61;
+        --border: #d7d0c2;
+        --danger: #b3261e;
+        --danger-dark: #8c1d18;
+        --danger-soft: #fde8e6;
+        --warning: #7a4d00;
+        --warning-soft: #fff0c7;
+        --ok: #1f6b3a;
+        --shadow: 0 10px 28px rgba(23, 33, 28, 0.1);
+        --shadow-soft: 0 4px 14px rgba(23, 33, 28, 0.07);
+        --radius: 24px;
+        --tap: 3.1rem;
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html[data-font="standard"] { font-size: 20px; }
+      html[data-font="large"] { font-size: 22px; }
+      html[data-font="xlarge"] { font-size: 26px; }
+      * { box-sizing: border-box; }
+      body {
+        min-width: 320px;
+        min-height: 100dvh;
+        margin: 0;
+        color: var(--text);
+        background: radial-gradient(circle at 8% 0%, #fff, transparent 34%), linear-gradient(180deg, #f8f3e9, #efe7da);
+        font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 1rem;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input { font: inherit; }
+      button { -webkit-tap-highlight-color: transparent; }
+      button:focus-visible { outline: 0.2rem solid #0b63ce; outline-offset: 0.18rem; }
+      .hidden { display: none !important; }
+      .app { width: 100%; max-width: 560px; min-height: 100dvh; margin: 0 auto; padding-bottom: calc(5.4rem + var(--safe-bottom)); }
+      .role-screen { display: flex; min-height: 100dvh; flex-direction: column; justify-content: center; padding: 2rem 1.15rem; }
+      .brand-mark { display: grid; width: 4.8rem; height: 4.8rem; margin: 0 auto 0.9rem; place-items: center; border-radius: 1.5rem; color: #fff; background: linear-gradient(145deg, var(--primary), var(--primary-dark)); box-shadow: var(--shadow); font-size: 1.55rem; font-weight: 900; }
+      .brand-kicker { margin: 0; color: var(--primary); font-size: 0.9rem; font-weight: 800; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; }
+      .role-screen h1 { margin: 0.6rem auto 0.5rem; font-size: 1.75rem; text-align: center; }
+      .role-intro { max-width: 22em; margin: 0 auto 1.4rem; color: var(--muted); font-size: 0.88rem; text-align: center; }
+      .role-list { display: grid; gap: 0.8rem; }
+      .role-card { display: grid; grid-template-columns: auto 1fr auto; gap: 0.8rem; align-items: center; width: 100%; min-height: var(--tap); padding: 1rem; border: 0.12rem solid var(--border); border-radius: var(--radius); color: var(--text); background: var(--card); box-shadow: var(--shadow-soft); text-align: left; cursor: pointer; }
+      .role-icon { display: grid; width: 3.25rem; height: 3.25rem; place-items: center; border-radius: 1rem; color: var(--primary); background: var(--primary-soft); font-size: 1.5rem; }
+      .role-copy { display: grid; gap: 0.2rem; }
+      .role-copy strong { font-size: 1.08rem; }
+      .role-copy span { color: var(--muted); font-size: 0.82rem; }
+      .role-arrow { color: var(--muted); font-size: 1.6rem; }
+      .text-button { min-height: var(--tap); margin: 1rem auto 0; padding: 0.6rem 1rem; border: 0; color: var(--primary); background: transparent; font-size: 0.9rem; font-weight: 750; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+      .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; min-height: 4rem; padding: 0.55rem 1rem; border-bottom: 1px solid rgba(185, 176, 160, 0.55); background: rgba(248, 243, 233, 0.94); backdrop-filter: blur(14px); }
+      .brand { display: flex; gap: 0.5rem; align-items: center; font-size: 1rem; font-weight: 850; white-space: nowrap; }
+      .brand-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 0.28rem var(--primary-soft); }
+      .icon-button { display: grid; width: var(--tap); height: var(--tap); place-items: center; border: 0; border-radius: 50%; color: var(--text); background: transparent; font-size: 1.25rem; cursor: pointer; }
+      .demo-banner { display: grid; gap: 0.1rem; margin: 0.65rem 1rem 0; padding: 0.7rem 0.9rem; border: 1px solid #e1c170; border-radius: 1rem; color: #523400; background: #fff4d6; font-size: 0.78rem; }
+      .demo-banner strong { font-size: 0.86rem; }
+      main { padding: 0.9rem 1rem 1rem; }
+      .hero-card { padding: 1.15rem; border-radius: calc(var(--radius) + 0.2rem); color: #fff; background: radial-gradient(circle at 100% 0%, rgba(255,255,255,.22), transparent 38%), linear-gradient(145deg, #2d735d, var(--primary-dark)); box-shadow: var(--shadow); }
+      .hero-meta { display: flex; justify-content: space-between; gap: 0.5rem; color: rgba(255,255,255,.78); font-size: 0.72rem; font-weight: 750; }
+      .hero-card h1 { margin: 0.55rem 0 0.15rem; font-size: 1.85rem; line-height: 1.15; }
+      .hero-card p { margin: 0 0 0.8rem; color: rgba(255,255,255,.9); font-size: 0.92rem; }
+      .status-badge { display: inline-flex; gap: 0.35rem; align-items: center; min-height: 2.1rem; padding: 0.25rem 0.75rem; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #d7ffe2; background: rgba(255,255,255,.16); font-size: 0.8rem; font-weight: 800; }
+      .status-badge::before { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: currentColor; content: ""; }
+      .sos-button { display: flex; width: 100%; min-height: 11.5rem; margin-top: 0.9rem; padding: 1.1rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.18rem; border: 0.18rem solid rgba(255,255,255,.8); border-radius: calc(var(--radius) + 0.35rem); color: #fff; background: radial-gradient(circle at 50% 10%, rgba(255,255,255,.22), transparent 38%), linear-gradient(160deg, #d63a32, var(--danger-dark)); box-shadow: 0 0 0 0.35rem rgba(179,38,30,.12), 0 16px 30px rgba(140,29,24,.26); cursor: pointer; touch-action: manipulation; user-select: none; }
+      .sos-button:active { transform: translateY(0.1rem) scale(0.995); }
+      .sos-icon { display: grid; width: 3.8rem; height: 3.8rem; place-items: center; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; background: rgba(255,255,255,.14); font-size: 2rem; }
+      .sos-label { font-size: 2rem; font-weight: 950; line-height: 1.15; }
+      .sos-sub { max-width: 17em; color: rgba(255,255,255,.9); font-size: 0.82rem; font-weight: 650; }
+      .helper-text { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.76rem; text-align: center; }
+      .quick-grid, .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 0.9rem; }
+      .metric-card, .detail-card { display: flex; min-height: 7.4rem; padding: 0.9rem; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow-soft); }
+      .metric-icon { display: grid; width: 2.25rem; height: 2.25rem; margin-bottom: 0.35rem; place-items: center; border-radius: 0.8rem; color: var(--primary); background: var(--primary-soft); font-size: 1.1rem; }
+      .metric-label, .detail-label { color: var(--muted); font-size: 0.76rem; font-weight: 700; }
+      .metric-value { margin-top: auto; font-size: 1.55rem; font-weight: 900; line-height: 1.15; }
+      .metric-note { margin-top: 0.1rem; color: var(--muted); font-size: 0.68rem; }
+      .section-head { display: flex; align-items: center; justify-content: space-between; margin: 1.25rem 0 0.6rem; }
+      .section-head h2 { margin: 0; font-size: 1.28rem; }
+      .link-button { min-height: 2.5rem; border: 0; color: var(--primary); background: transparent; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+      .timeline, .list { display: grid; gap: 0.55rem; }
+      .timeline-item, .list-item, .empty-state { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); box-shadow: var(--shadow-soft); }
+      .timeline-item { display: grid; grid-template-columns: auto 1fr; gap: 0.65rem; padding: 0.8rem; }
+      .timeline-time { min-width: 3.4rem; color: var(--primary); font-size: 0.78rem; font-weight: 850; }
+      .timeline-text { color: var(--muted); font-size: 0.84rem; }
+      .list-item { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; padding: 0.9rem; }
+      .list-icon { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 0.85rem; color: var(--primary); background: var(--primary-soft); font-size: 1.2rem; }
+      .list-copy strong { display: block; font-size: 0.9rem; }
+      .list-copy p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.78rem; }
+      .list-meta { display: flex; gap: 0.5rem; margin-top: 0.35rem; color: var(--muted); font-size: 0.7rem; }
+      .tag { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0.1rem 0.45rem; border-radius: 999px; color: var(--text); background: #e9e1d3; font-size: 0.66rem; font-weight: 750; }
+      .alert-emergency { border-color: #e2aaa5; background: #fff8f7; }
+      .alert-warning { border-color: #e5cd8e; background: #fffbf0; }
+      .empty-state { padding: 1rem; color: var(--muted); font-size: 0.82rem; text-align: center; }
+      .action-row, .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 0.9rem; }
+      .action-button { display: inline-flex; gap: 0.45rem; align-items: center; justify-content: center; width: 100%; min-height: var(--tap); padding: 0.6rem 0.8rem; border: 0.12rem solid var(--primary); border-radius: 1rem; color: #fff; background: var(--primary); box-shadow: var(--shadow-soft); font-size: 0.9rem; font-weight: 800; cursor: pointer; }
+      .action-button.secondary { color: var(--primary-dark); background: var(--card); }
+      .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin: 0.25rem 0 0.6rem; }
+      .eyebrow { margin: 0; color: var(--muted); font-size: 0.72rem; font-weight: 850; letter-spacing: 0.09em; text-transform: uppercase; }
+      .page-head h1 { margin: 0.15rem 0 0; font-size: 1.55rem; }
+      .page-intro { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.84rem; }
+      .settings-card { margin-top: 0.7rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow-soft); }
+      .settings-card h2 { margin: 0 0 0.65rem; font-size: 1rem; }
+      .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; padding: 0.25rem; border-radius: 0.9rem; background: #e9e1d3; }
+      .segmented button { min-height: 2.8rem; border: 0; border-radius: 0.7rem; color: var(--muted); background: transparent; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+      .segmented button.active { color: #fff; background: var(--primary); }
+      .bottom-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 560px; margin: 0 auto; padding: 0.35rem 0.4rem calc(0.35rem + var(--safe-bottom)); border-top: 1px solid rgba(185,176,160,.7); background: rgba(255,253,248,.96); backdrop-filter: blur(16px); }
+      .bottom-nav button { display: flex; min-height: 4.3rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; border: 0; border-radius: 0.8rem; color: var(--muted); background: transparent; font-size: 0.68rem; font-weight: 750; cursor: pointer; }
+      .bottom-nav button.active { color: var(--primary-dark); background: var(--primary-soft); }
+      .bottom-nav .nav-icon { font-size: 1.35rem; }
+      .sos-overlay { position: fixed; inset: 0; z-index: 100; display: grid; padding: 1rem; place-items: center; background: rgba(94, 14, 11, .96); overflow-y: auto; }
+      .sos-dialog { width: 100%; max-width: 30rem; padding: 1.25rem; border: 1px solid rgba(255,255,255,.3); border-radius: 1.6rem; color: #fff; background: rgba(58, 8, 6, .72); text-align: center; }
+      .sos-dialog-icon { display: grid; width: 5rem; height: 5rem; margin: 0 auto 0.6rem; place-items: center; border: 2px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(255,255,255,.12); font-size: 2.8rem; }
+      .sos-dialog h2 { margin: 0; font-size: 1.55rem; }
+      .sos-dialog p { margin: 0.55rem 0 0.8rem; color: rgba(255,255,255,.88); font-size: 0.92rem; }
+      .sos-countdown { display: grid; width: 6.5rem; height: 6.5rem; margin: 0 auto 0.85rem; place-items: center; border: 0.25rem solid rgba(255,255,255,.75); border-radius: 50%; font-size: 3.5rem; font-weight: 950; }
+      .sos-cancel, .sos-close { display: flex; width: 100%; min-height: 4.2rem; margin-top: 0.55rem; padding: 0.65rem 1rem; align-items: center; justify-content: center; border: 0; border-radius: 1rem; color: #3b0907; background: #fff; font-size: 1.2rem; font-weight: 900; cursor: pointer; }
+      .sos-close { color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); }
+      @media (max-height: 900px) {
+        .topbar { min-height: 3.25rem; padding: 0.2rem 1rem; }
+        .icon-button { width: 2.55rem; height: 2.55rem; }
+        .demo-banner { gap: 0.1rem 0.35rem; margin: 0.35rem 0.75rem 0; padding: 0.25rem 0.55rem; font-size: max(0.74rem, 16px); line-height: 1.35; }
+        .demo-banner strong { font-size: max(0.78rem, 17px); }
+        main { padding: 0.4rem 0.75rem 0.75rem; }
+        .hero-card { padding: 0.6rem 0.75rem; border-radius: 1.1rem; }
+        .hero-card h1 { margin: 0.22rem 0 0.05rem; font-size: 1.4rem; }
+        .hero-meta { font-size: max(0.68rem, 16px); }
+        .hero-card p { display: none; }
+        .status-badge { min-height: 1.55rem; margin-top: 0.18rem; padding: 0.12rem 0.6rem; font-size: max(0.72rem, 16px); }
+        .sos-button { min-height: 6.1rem; margin-top: 0.45rem; padding: 0.5rem; gap: 0.05rem; border-radius: 1.25rem; }
+        .sos-icon { width: 2.25rem; height: 2.25rem; font-size: 1.25rem; }
+        .sos-label { font-size: 1.45rem; }
+        .sos-sub { font-size: max(0.7rem, 16px); line-height: 1.25; }
+        .helper-text { margin-top: 0.25rem; font-size: max(0.66rem, 16px); line-height: 1.3; }
+        .quick-grid { gap: 0.4rem; margin-top: 0.45rem; }
+        .metric-card { display: grid; min-height: 4rem; padding: 0.4rem 0.55rem; grid-template-areas: "icon label" "value value" "note note"; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.45rem; align-content: start; border-radius: 0.95rem; }
+        .metric-icon { width: 1.7rem; height: 1.7rem; margin: 0; grid-area: icon; align-self: center; border-radius: 0.55rem; font-size: 0.95rem; }
+        .metric-label { grid-area: label; align-self: center; font-size: max(0.8rem, 16px); line-height: 1.2; }
+        .metric-value { margin-top: 0.15rem; grid-area: value; font-size: max(1.55rem, 36px); line-height: 1.05; }
+        .metric-note { margin-top: 0; grid-area: note; font-size: max(0.73rem, 16px); line-height: 1.2; }
+        .section-head { margin: 0.7rem 0 0.4rem; }
+        .bottom-nav { padding-top: 0.2rem; padding-bottom: calc(0.2rem + var(--safe-bottom)); }
+        .bottom-nav button { min-height: 3.45rem; padding: 0.18rem 0.1rem; gap: 0.05rem; font-size: max(0.75rem, 16px); }
+      }
+      @media (max-height: 700px) {
+        .topbar { min-height: 3rem; padding-top: 0.1rem; padding-bottom: 0.1rem; }
+        .demo-banner { margin-top: 0.1rem; padding: 0.05rem 0.45rem; }
+        .demo-banner span { display: none; }
+        .hero-meta { justify-content: flex-end; }
+        .hero-meta span:first-child { display: none; }
+        .hero-card { padding: 0.15rem 0.6rem; }
+        .hero-card h1 { margin-top: 0.08rem; font-size: 1.28rem; }
+        .status-badge { min-height: 1.2rem; padding: 0.05rem 0.5rem; font-size: max(0.7rem, 16px); }
+        .hero-meta { font-size: max(0.66rem, 16px); }
+        .sos-button { min-height: 4.4rem; margin-top: 0.3rem; padding: 0.25rem; }
+        .sos-icon { width: 1.55rem; height: 1.55rem; font-size: 1rem; }
+        .sos-label { font-size: 1.2rem; }
+        .sos-sub { font-size: max(0.8rem, 16px); }
+        .helper-text { display: none; }
+        .quick-grid { gap: 0.25rem; margin-top: 0.25rem; }
+        .metric-card { min-height: 0; padding: 0.2rem 0.4rem; }
+        .metric-note { display: none; }
+        .bottom-nav button { min-height: 3.2rem; }
+      }
+      @media (max-width: 380px) {
+        main { padding-right: 0.75rem; padding-left: 0.75rem; }
+        .action-row, .action-grid { grid-template-columns: 1fr; }
+        .sos-label { font-size: 1.75rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="role" class="role-screen">
+      <div class="brand-mark">BC</div>
+      <p class="brand-kicker">测试版</p>
+      <h1>请选择使用模式</h1>
+      <p class="role-intro">这是单文件演示版，所有数据都是示例，不会真的通知家人。</p>
+      <div class="role-list">
+        <button class="role-card" data-role="elder">
+          <span class="role-icon">👤</span>
+          <span class="role-copy"><strong>我是老人</strong><span>只看最重要的事，按钮更大，字更大。</span></span>
+          <span class="role-arrow">›</span>
+        </button>
+        <button class="role-card" data-role="family">
+          <span class="role-icon">👨‍👩‍👧</span>
+          <span class="role-copy"><strong>我是家属</strong><span>查看状态、提醒和联系人，操作更完整。</span></span>
+          <span class="role-arrow">›</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="app" class="app hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-dot"></span><span>测试版</span></div>
+        <button class="icon-button" type="button" data-nav="settings" aria-label="打开设置">⚙️</button>
+      </header>
+      <div class="demo-banner"><strong>演示数据</strong><span>示例内容，不会真的通知家人。</span></div>
+
+      <main>
+        <section data-view="home">
+          <div class="hero-card">
+            <div class="hero-meta"><span>今日状态</span><span>更新于 14:32</span></div>
+            <h1>老人一</h1>
+            <p>状态正常，刚刚还有活动。</p>
+            <div class="status-badge">状态正常</div>
+          </div>
+
+          <button id="sos-button" class="sos-button" type="button">
+            <span class="sos-icon">🆘</span>
+            <span class="sos-label">一键求助</span>
+            <span class="sos-sub">按一下，5 秒后通知家人</span>
+          </button>
+          <p class="helper-text">按下后有 5 秒时间可以取消，不会自动拨打急救电话。</p>
+
+          <div class="quick-grid">
+            <article class="metric-card"><span class="metric-icon">💊</span><span class="metric-label">吃药</span><strong class="metric-value">2/3</strong><span class="metric-note">还有 1 次没吃</span></article>
+            <article class="metric-card"><span class="metric-icon">🌡️</span><span class="metric-label">房间温度</span><strong class="metric-value">26.4°C</strong><span class="metric-note">温度正常</span></article>
+            <article class="metric-card"><span class="metric-icon">👤</span><span class="metric-label">房内有人</span><strong class="metric-value">有人</strong><span class="metric-note"></span></article>
+            <article class="metric-card"><span class="metric-icon">🕒</span><span class="metric-label">最近活动</span><strong class="metric-value">8 分钟</strong><span class="metric-note">刚刚有活动</span></article>
+          </div>
+
+          <div class="section-head"><h2>今天</h2><button class="link-button" data-nav="alerts">查看全部</button></div>
+          <div class="timeline">
+            <div class="timeline-item"><span class="timeline-time">14:27</span><span class="timeline-text">房间检查：状态正常</span></div>
+            <div class="timeline-item"><span class="timeline-time">12:00</span><span class="timeline-text">吃了药：维生素D</span></div>
+            <div class="timeline-item"><span class="timeline-time">10:15</span><span class="timeline-text">有人来探望</span></div>
+            <div class="timeline-item"><span class="timeline-time">09:20</span><span class="timeline-text">完成了一次活动</span></div>
+          </div>
+
+          <div class="action-row">
+            <button class="action-button" type="button" id="demo-call">📞 拨打电话</button>
+            <button class="action-button secondary" type="button" id="demo-listen">🔊 听提醒</button>
+          </div>
+        </section>
+
+        <section data-view="health" class="hidden">
+          <div class="page-head"><div><p class="eyebrow">房间与健康</p><h1>健康与房间</h1></div><button class="icon-button" type="button" id="demo-refresh" aria-label="刷新">↻</button></div>
+          <div class="detail-grid">
+            <article class="detail-card"><span class="metric-icon">🌡️</span><span class="detail-label">房间温度</span><strong>26.4°C</strong><small>最近一次检查 14:27</small></article>
+            <article class="detail-card"><span class="metric-icon">💧</span><span class="detail-label">房间湿度</span><strong>58%</strong><small>湿度正常</small></article>
+            <article class="detail-card"><span class="metric-icon">👤</span><span class="detail-label">是否有人</span><strong>检测到有人</strong><small>8 分钟前有活动</small></article>
+            <article class="detail-card"><span class="metric-icon">😴</span><span class="detail-label">昨晚睡眠</span><strong>6.8 h</strong><small>比平时少一点</small></article>
+            <article class="detail-card"><span class="metric-icon">💊</span><span class="detail-label">今天吃药</span><strong>2/3</strong><small>还有 1 次没吃</small></article>
+            <article class="detail-card"><span class="metric-icon">🕒</span><span class="detail-label">最近活动</span><strong>8 分钟</strong><small>刚刚有活动</small></article>
+          </div>
+          <div class="section-head"><h2>最近健康记录</h2></div>
+          <div class="list">
+            <div class="list-item"><span class="list-icon">❤️</span><div class="list-copy"><strong>血压</strong><p>128/82 mmHg</p><div class="list-meta">今天 10:32</div></div></div>
+            <div class="list-item"><span class="list-icon">❤️</span><div class="list-copy"><strong>心率</strong><p>74 bpm</p><div class="list-meta">今天 10:27</div></div></div>
+            <div class="list-item"><span class="list-icon">🫁</span><div class="list-copy"><strong>血氧</strong><p>97%</p><div class="list-meta">今天 10:22</div></div></div>
+          </div>
+        </section>
+
+        <section data-view="alerts" class="hidden">
+          <div class="page-head"><div><p class="eyebrow">需要留意</p><h1>提醒</h1></div></div>
+          <div class="list">
+            <article class="list-item alert-warning"><span class="list-icon">⚠️</span><div class="list-copy"><strong>今天还有一次药没吃</strong><p>18:00 的 钙片 还没有记录。</p><div class="list-meta"><span class="tag">注意</span><span>25 分钟前</span></div></div></article>
+            <article class="list-item"><span class="list-icon">🕒</span><div class="list-copy"><strong>昨晚睡了 6.8 小时</strong><p>比平时少一点，今天可以多留意精神状态。</p><div class="list-meta"><span class="tag">记录</span><span>9 小时前</span></div></div></article>
+          </div>
+        </section>
+
+        <section data-view="family" class="hidden">
+          <div class="page-head"><div><p class="eyebrow">随时联系</p><h1>家人</h1></div></div>
+          <p class="page-intro">点一下就能拨号，也可以让房间里的音箱帮你说句话。</p>
+          <div class="list">
+            <div class="list-item"><span class="list-icon">📞</span><div class="list-copy"><strong>小明</strong><p>儿子</p><div class="list-meta"><button class="action-button secondary" type="button" id="demo-call-2">打电话</button></div></div></div>
+            <div class="list-item"><span class="list-icon">📞</span><div class="list-copy"><strong>阿兰</strong><p>女儿</p><div class="list-meta"><button class="action-button secondary" type="button" id="demo-call-3">打电话</button></div></div></div>
+          </div>
+          <div class="section-head"><h2>快捷操作</h2></div>
+          <div class="action-grid">
+            <button class="action-button" type="button" data-demo-command="music">🎵 放音乐</button>
+            <button class="action-button secondary" type="button" data-demo-command="message">💬 语音留言</button>
+            <button class="action-button secondary" type="button" data-demo-command="camera">📷 看摄像头</button>
+            <button class="action-button secondary" type="button" data-demo-command="video">👥 视频通话</button>
+          </div>
+        </section>
+
+        <section data-view="settings" class="hidden">
+          <div class="page-head"><div><p class="eyebrow">让页面更适合你</p><h1>设置</h1></div></div>
+          <div class="settings-card">
+            <h2>字体大小</h2>
+            <div class="segmented" id="font-options">
+              <button type="button" data-font="standard">标准</button>
+              <button type="button" data-font="large" class="active">大</button>
+              <button type="button" data-font="xlarge">超大</button>
+            </div>
+          </div>
+          <div class="settings-card">
+            <h2>演示说明</h2>
+            <p class="page-intro">正式版会连接 测试版 网关，读取真实传感器和联系人。这个单文件只用于预览界面和 SOS 流程。</p>
+          </div>
+          <div class="settings-card">
+            <h2>关于</h2>
+            <p class="page-intro">测试版 手机端演示 · 不保存任何密钥 · 不自动拨打急救电话。</p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button type="button" data-nav="home" class="active"><span class="nav-icon">🏠</span><span>首页</span></button>
+        <button type="button" data-nav="health"><span class="nav-icon">❤️</span><span>健康</span></button>
+        <button type="button" data-nav="family"><span class="nav-icon">👨‍👩‍👧</span><span>家人</span></button>
+        <button type="button" data-nav="settings"><span class="nav-icon">⚙️</span><span>我的</span></button>
+      </nav>
+    </div>
+
+    <div id="sos-overlay" class="sos-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+      <div class="sos-dialog">
+        <div class="sos-dialog-icon">🆘</div>
+        <h2 id="sos-title">准备求助</h2>
+        <p id="sos-message" aria-live="assertive">5 秒后通知家人，现在还可以取消。</p>
+        <div id="sos-countdown" class="sos-countdown">5</div>
+        <button id="sos-cancel" class="sos-cancel" type="button">取消</button>
+        <button id="sos-close" class="sos-close hidden" type="button">关闭</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var state = { role: null, view: "home", font: "large", timer: null, countdown: 5, sosMode: "idle" };
+        var $ = function (s) { return document.querySelector(s); };
+        var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+        function showToast(text) {
+          var old = document.querySelector(".toast");
+          if (old) old.remove();
+          var toast = document.createElement("div");
+          toast.className = "toast";
+          toast.textContent = text;
+          toast.style.cssText = "position:fixed;bottom:6.2rem;left:50%;z-index:120;max-width:90vw;padding:.75rem 1rem;border-radius:.9rem;color:#fff;background:rgba(23,33,28,.94);font-size:.82rem;font-weight:650;text-align:center;transform:translateX(-50%)";
+          document.body.appendChild(toast);
+          setTimeout(function () { toast.remove(); }, 2600);
+        }
+
+        function setView(view) {
+          state.view = view;
+          $$("[data-view]").forEach(function (section) {
+            section.classList.toggle("hidden", section.getAttribute("data-view") !== view);
+          });
+          $$(".bottom-nav [data-nav]").forEach(function (button) {
+            button.classList.toggle("active", button.getAttribute("data-nav") === view);
+          });
+          if (location.hash !== "#/" + view) history.replaceState(null, "", "#/" + view);
+          window.scrollTo(0, 0);
+        }
+
+        function chooseRole() {
+          state.role = "elder";
+          $("#role").classList.add("hidden");
+          $("#app").classList.remove("hidden");
+          setView((location.hash || "#/home").replace(/^#\/?/, "") || "home");
+        }
+
+        function updateSos() {
+          var title = $("#sos-title");
+          var message = $("#sos-message");
+          var countdown = $("#sos-countdown");
+          var cancel = $("#sos-cancel");
+          var close = $("#sos-close");
+          countdown.classList.add("hidden");
+          cancel.classList.add("hidden");
+          close.classList.add("hidden");
+          if (state.sosMode === "countdown") {
+            title.textContent = "准备求助";
+            message.textContent = state.countdown + " 秒后通知家人，现在还可以取消。";
+            countdown.textContent = state.countdown;
+            countdown.classList.remove("hidden");
+            cancel.classList.remove("hidden");
+          } else if (state.sosMode === "sending") {
+            title.textContent = "正在通知家人";
+            message.textContent = "请稍等，正在把求助发出去。";
+          } else if (state.sosMode === "success") {
+            title.textContent = "已通知家人";
+            message.textContent = "求助已发出。如果情况紧急，请直接拨打电话。";
+            close.classList.remove("hidden");
+          }
+        }
+
+        function startSos() {
+          clearInterval(state.timer);
+          state.sosMode = "countdown";
+          state.countdown = 5;
+          $("#sos-overlay").classList.remove("hidden");
+          updateSos();
+          state.timer = setInterval(function () {
+            state.countdown -= 1;
+            if (state.countdown <= 0) {
+              clearInterval(state.timer);
+              state.sosMode = "sending";
+              updateSos();
+              setTimeout(function () {
+                state.sosMode = "success";
+                updateSos();
+              }, 1000);
+              return;
+            }
+            updateSos();
+          }, 1000);
+        }
+
+        function closeSos() {
+          clearInterval(state.timer);
+          state.sosMode = "idle";
+          $("#sos-overlay").classList.add("hidden");
+        }
+
+        document.addEventListener("click", function (event) {
+          var nav = event.target.closest("[data-nav]");
+          if (nav) setView(nav.getAttribute("data-nav"));
+          var role = event.target.closest("[data-role]");
+          if (role) chooseRole();
+        });
+
+        $("#sos-button").addEventListener("click", startSos);
+        $("#sos-cancel").addEventListener("click", closeSos);
+        $("#sos-close").addEventListener("click", closeSos);
+        $("#demo-call").addEventListener("click", function () { showToast("演示模式不会真的拨号"); });
+        $("#demo-call-2").addEventListener("click", function () { showToast("演示模式不会真的拨号"); });
+        $("#demo-call-3").addEventListener("click", function () { showToast("演示模式不会真的拨号"); });
+        $("#demo-listen").addEventListener("click", function () {
+          var text = "老人一，状态正常。今天还有一次药没有吃。";
+          if ("speechSynthesis" in window) {
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "zh-CN";
+            utterance.rate = 0.85;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utterance);
+          } else {
+            showToast(text);
+          }
+        });
+        $("#demo-refresh").addEventListener("click", function () { showToast("已刷新演示数据"); });
+        $$("[data-demo-command]").forEach(function (button) {
+          button.addEventListener("click", function () { showToast("演示模式：已模拟发送"); });
+        });
+
+        $$("[data-font]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            state.font = button.getAttribute("data-font");
+            document.documentElement.setAttribute("data-font", state.font);
+            $$("[data-font]").forEach(function (item) {
+              item.classList.toggle("active", item === button);
+            });
+          });
+        });
+
+        window.addEventListener("hashchange", function () {
+          setView((location.hash || "#/home").replace(/^#\/?/, "") || "home");
+        });
+      })();
+    </script>
+  </body>
+</html>

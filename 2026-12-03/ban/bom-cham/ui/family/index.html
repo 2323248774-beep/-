@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f5d4a" />
+    <meta name="description" content="测试版 手机端老人看护页面" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="测试版" />
+    <title>测试版 — 手机看护</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-sos" viewBox="0 0 24 24">
+        <path d="M12 3 2.8 19a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3Z" />
+        <path d="M12 9v4.5" />
+        <path d="M12 17.2h.01" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+        <path d="M10 21h4" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.37a1.7 1.7 0 0 0-1 .63 1.7 1.7 0 0 0-.36 1.06V21h-4v-.09A1.7 1.7 0 0 0 8.6 19.3a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.23 15a1.7 1.7 0 0 0-.63-1A1.7 1.7 0 0 0 2.54 13H2.5v-4h.09A1.7 1.7 0 0 0 4.2 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.6 4.23a1.7 1.7 0 0 0 1-.63A1.7 1.7 0 0 0 10 2.54V2.5h4v.09A1.7 1.7 0 0 0 15.4 4.2a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.77 8.6a1.7 1.7 0 0 0 .63 1 1.7 1.7 0 0 0 1.06.36h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7" />
+        <path d="M5 9.5V21h14V9.5" />
+        <path d="M9 21v-6h6v6" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.12.9.33 1.8.62 2.6a2 2 0 0 1-.45 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.84.3 1.72.5 2.62.62A2 2 0 0 1 22 16.9Z" />
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+      </symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24">
+        <path d="m10.5 20.5 10-10a4.95 4.95 0 0 0-7-7l-10 10a4.95 4.95 0 0 0 7 7Z" />
+        <path d="m8.5 8.5 7 7" />
+      </symbol>
+      <symbol id="i-thermometer" viewBox="0 0 24 24">
+        <path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0Z" />
+        <path d="M12 9v6" />
+      </symbol>
+      <symbol id="i-person" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v5" />
+        <path d="M12 16.5h.01" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14.8-4L3 10" />
+        <path d="M3 4v6h6" />
+        <path d="M4 13a8 8 0 0 0 14.8 4L21 14" />
+        <path d="M21 20v-6h-6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+        <circle cx="12" cy="13" r="4" />
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </symbol>
+      <symbol id="i-message" viewBox="0 0 24 24">
+        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z" />
+      </symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24">
+        <path d="M5 12.5a10 10 0 0 1 14 0" />
+        <path d="M8.5 16a5 5 0 0 1 7 0" />
+        <path d="M12 19.5h.01" />
+      </symbol>
+    </svg>
+
+    <div id="app" class="app-shell">
+      <section id="role-screen" class="role-screen" aria-labelledby="role-title">
+        <div class="brand-mark" aria-hidden="true">BC</div>
+        <p class="brand-kicker">测试版</p>
+        <h1 id="role-title" data-i18n="role.title">请选择使用模式</h1>
+        <p class="role-intro" data-i18n="role.subtitle">
+          页面会记住你的选择，之后可以直接使用。
+        </p>
+        <div class="role-list">
+          <button class="role-card" type="button" data-role="elder">
+            <span class="role-icon"><svg class="icon"><use href="#i-person"></use></svg></span>
+            <span class="role-copy">
+              <strong data-i18n="role.elder">我是老人</strong>
+              <span data-i18n="role.elderDesc">只看最重要的事，按钮更大，字更大。</span>
+            </span>
+            <svg class="icon role-arrow"><use href="#i-chevron"></use></svg>
+          </button>
+          <button class="role-card" type="button" data-role="family">
+            <span class="role-icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+            <span class="role-copy">
+              <strong data-i18n="role.family">我是家属</strong>
+              <span data-i18n="role.familyDesc">查看状态、提醒和联系人，操作更完整。</span>
+            </span>
+            <svg class="icon role-arrow"><use href="#i-chevron"></use></svg>
+          </button>
+        </div>
+        <button id="role-demo" class="text-button" type="button" data-i18n="role.demo">
+          先看演示数据
+        </button>
+      </section>
+
+      <div id="main-app" class="main-app hidden">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>测试版</span>
+          </div>
+          <div class="topbar-actions">
+            <button id="btn-alerts" class="icon-button" type="button" data-i18n-aria="nav.alerts" aria-label="查看提醒">
+              <svg class="icon"><use href="#i-bell"></use></svg>
+              <span id="alert-count" class="alert-count hidden">0</span>
+            </button>
+            <button id="btn-settings" class="icon-button" type="button" data-i18n-aria="nav.settings" aria-label="打开设置">
+              <svg class="icon"><use href="#i-settings"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="connection-strip" class="connection-strip" role="status" aria-live="polite">
+          <span id="connection-dot" class="connection-dot connecting" aria-hidden="true"></span>
+          <span id="connection-text">正在连接看护网关…</span>
+          <button id="connection-retry" class="strip-button" type="button" data-i18n="common.retry">
+            重试
+          </button>
+        </div>
+
+        <div id="offline-banner" class="offline-banner hidden" role="alert">
+          <strong data-i18n="offline.title">网络已断开</strong>
+          <span data-i18n="offline.body">SOS 可能无法发送，请直接拨打家人电话。</span>
+          <a id="offline-call" class="offline-call hidden" href="tel:">拨打家人电话</a>
+        </div>
+
+        <div id="demo-banner" class="demo-banner hidden" role="status">
+          <strong data-i18n="demo.title">演示数据</strong>
+          <span data-i18n="demo.body">示例内容，不会真的通知家人。</span>
+        </div>
+
+        <nav id="elder-selector" class="elder-selector hidden" aria-label="选择老人"></nav>
+
+        <main id="main" class="main-content" tabindex="-1">
+          <section class="view" data-route="home" id="view-home">
+            <section class="time-card" aria-labelledby="home-time-title">
+              <p id="home-time-title" class="eyebrow" data-i18n="home.beijingTime">北京时间</p>
+              <strong id="beijing-time" class="beijing-time">--</strong>
+            </section>
+
+            <section id="id-card-section" class="id-card-section" aria-labelledby="id-card-title">
+              <div class="section-head">
+                <h2 id="id-card-title" data-i18n="card.title">随身证件卡</h2>
+                <span id="card-counter" class="card-counter">--</span>
+              </div>
+
+              <div class="id-card-add-row">
+                <button id="card-add" class="action-button id-card-add-button" type="button" data-i18n="card.addPhoto">添加证件/卡片照片</button>
+              </div>
+
+              <div id="card-empty" class="id-card-placeholder">
+                <span class="id-card-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-camera"></use></svg>
+                </span>
+                <strong data-i18n="card.emptyTitle">还没有添加证件</strong>
+                <span data-i18n="card.emptyBody">可以添加身份证、交通卡或社保卡照片。</span>
+              </div>
+
+              <div id="card-stage" class="id-card-stage hidden">
+                <button id="card-view-button" class="id-card-preview" type="button">
+                  <img id="card-image" alt="" />
+                  <span id="card-placeholder" class="card-placeholder" data-i18n="card.placeholder">还没有照片，请点下方添加。</span>
+                  <span class="card-view-hint" data-i18n="card.viewHint">查看大图</span>
+                </button>
+
+                <form id="card-form" class="id-card-form">
+                  <label class="card-field">
+                    <span data-i18n="card.type">卡类型</span>
+                    <select id="card-type" class="field">
+                      <option value="id" data-i18n="card.typeId">身份证</option>
+                      <option value="transit" data-i18n="card.typeTransit">交通卡</option>
+                      <option value="social" data-i18n="card.typeSocial">社保卡</option>
+                      <option value="other" data-i18n="card.typeOther">其他</option>
+                    </select>
+                  </label>
+                  <label class="card-field">
+                    <span data-i18n="card.name">姓名</span>
+                    <input id="card-holder" class="field" type="text" autocomplete="name" />
+                  </label>
+                  <label class="card-field">
+                    <span data-i18n="card.number">卡号</span>
+                    <input id="card-number" class="field" type="text" inputmode="numeric" />
+                  </label>
+                  <label class="card-field">
+                    <span data-i18n="card.expiry">有效期</span>
+                    <input id="card-expiry" class="field" type="text" />
+                  </label>
+                  <label class="card-field card-field-wide">
+                    <span data-i18n="card.notes">备注</span>
+                    <textarea id="card-notes" class="field" rows="2"></textarea>
+                  </label>
+
+                  <div class="card-actions">
+                    <button id="card-save" class="action-button" type="button" data-i18n="card.save">保存卡片信息</button>
+                    <button id="card-replace" class="action-button secondary" type="button" data-i18n="card.replacePhoto">替换照片</button>
+                    <button id="card-delete" class="danger-text-button" type="button" data-i18n="card.delete">删除这张卡</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="id-card-controls">
+                <button id="card-prev" class="card-nav-button" type="button" data-i18n="card.prev">上一张</button>
+                <button id="card-next" class="card-nav-button" type="button" data-i18n="card.next">下一张</button>
+              </div>
+              <input id="card-photo-input" class="visually-hidden" type="file" accept="image/*" />
+            </section>
+
+            <div class="quick-grid">
+              <article class="metric-card">
+                <span class="metric-icon"><svg class="icon"><use href="#i-pill"></use></svg></span>
+                <span class="metric-label" data-i18n="home.meds">吃药</span>
+                <strong id="meds-value" class="metric-value">--</strong>
+                <span id="meds-note" class="metric-note"></span>
+              </article>
+              <article class="metric-card">
+                <span class="metric-icon"><svg class="icon"><use href="#i-thermometer"></use></svg></span>
+                <span class="metric-label" data-i18n="home.temp">房间温度</span>
+                <strong id="temp-value" class="metric-value">--</strong>
+                <span id="temp-note" class="metric-note"></span>
+              </article>
+              <article class="metric-card">
+                <span class="metric-icon"><svg class="icon"><use href="#i-person"></use></svg></span>
+                <span class="metric-label" data-i18n="home.presence">房间里有人</span>
+                <strong id="presence-value" class="metric-value">--</strong>
+                <span id="presence-note" class="metric-note"></span>
+              </article>
+              <article class="metric-card">
+                <span class="metric-icon"><svg class="icon"><use href="#i-clock"></use></svg></span>
+                <span class="metric-label" data-i18n="home.activity">最近活动</span>
+                <strong id="activity-value" class="metric-value">--</strong>
+                <span id="activity-note" class="metric-note"></span>
+              </article>
+            </div>
+
+            <section class="family-only family-overview" aria-labelledby="family-overview-title">
+              <div class="section-head">
+                <h2 id="family-overview-title" data-i18n="home.familyOverview">家属概览</h2>
+              </div>
+              <div class="family-overview-grid">
+                <article class="overview-card">
+                  <span class="overview-label" data-i18n="family.humidity">湿度</span>
+                  <strong id="family-humidity-value">--</strong>
+                </article>
+                <article class="overview-card">
+                  <span class="overview-label" data-i18n="family.sleep">昨晚睡眠</span>
+                  <strong id="family-sleep-value">--</strong>
+                </article>
+                <article class="overview-card">
+                  <span class="overview-label" data-i18n="family.device">网关状态</span>
+                  <strong id="family-device-value">--</strong>
+                </article>
+              </div>
+              <button id="btn-family-remind" class="action-button family-reminder-button" type="button">
+                <svg class="icon"><use href="#i-message"></use></svg>
+                <span data-i18n="family.reminder">发家人提醒</span>
+              </button>
+            </section>
+
+            <div class="section-head family-only">
+              <h2 data-i18n="home.todaySection">今天</h2>
+              <button class="link-button" type="button" data-nav="alerts" data-i18n="home.viewAll">
+                查看全部
+              </button>
+            </div>
+            <div id="home-timeline" class="timeline family-only"></div>
+
+            <div class="action-row family-only">
+              <button id="btn-call-family" class="action-button" type="button">
+                <svg class="icon"><use href="#i-phone"></use></svg>
+                <span data-i18n="home.callFamily">拨打电话</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="view hidden" data-route="health" id="view-health">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow" data-i18n="health.eyebrow">房间与健康</p>
+                <h1 data-i18n="health.title">健康与房间</h1>
+              </div>
+              <button id="btn-refresh-health" class="icon-button" type="button" data-i18n-aria="common.refresh" aria-label="刷新">
+                <svg class="icon"><use href="#i-refresh"></use></svg>
+              </button>
+            </div>
+            <div id="health-grid" class="detail-grid"></div>
+            <div class="section-head">
+              <h2 data-i18n="health.latest">最近健康记录</h2>
+            </div>
+            <div id="health-list" class="list"></div>
+          </section>
+
+          <section class="view hidden" data-route="alerts" id="view-alerts">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow" data-i18n="alerts.eyebrow">需要留意</p>
+                <h1 data-i18n="alerts.title">提醒</h1>
+              </div>
+            </div>
+            <div id="alerts-list" class="list"></div>
+          </section>
+
+          <section class="view hidden" data-route="family" id="view-family">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow" data-i18n="family.eyebrow">随时联系</p>
+                <h1 data-i18n="family.title">家人</h1>
+              </div>
+            </div>
+            <p class="page-intro" data-i18n="family.intro">
+              点一下就能拨号，也可以让房间里的音箱帮你说句话。
+            </p>
+            <div id="contacts-list" class="list"></div>
+            <div class="section-head">
+              <h2 data-i18n="family.quickActions">快捷操作</h2>
+            </div>
+            <div class="action-grid">
+              <button class="action-button" id="btn-music" type="button">
+                <svg class="icon"><use href="#i-music"></use></svg>
+                <span data-i18n="family.music">放音乐</span>
+              </button>
+              <button class="action-button secondary" id="btn-message" type="button">
+                <svg class="icon"><use href="#i-message"></use></svg>
+                <span data-i18n="family.message">语音留言</span>
+              </button>
+              <button class="action-button secondary" id="btn-camera" type="button">
+                <svg class="icon"><use href="#i-camera"></use></svg>
+                <span data-i18n="family.camera">看摄像头</span>
+              </button>
+              <button class="action-button secondary" id="btn-video" type="button">
+                <svg class="icon"><use href="#i-users"></use></svg>
+                <span data-i18n="family.video">视频通话</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="view hidden" data-route="settings" id="view-settings">
+            <div class="page-head">
+              <div>
+                <p class="eyebrow" data-i18n="settings.eyebrow">让页面更适合你</p>
+                <h1 data-i18n="settings.title">设置</h1>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h2 data-i18n="settings.font">字体大小</h2>
+              <div id="font-options" class="segmented">
+                <button type="button" data-font-option="standard" data-i18n="settings.fontStandard">标准</button>
+                <button type="button" data-font-option="large" data-i18n="settings.fontLarge">大</button>
+                <button type="button" data-font-option="xlarge" data-i18n="settings.fontXLarge">超大</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h2 data-i18n="settings.language">语言</h2>
+              <label class="field-label" for="language-select" data-i18n="settings.languageLabel">界面语言</label>
+              <select id="language-select" class="field">
+                <option value="zh-CN">简体中文</option>
+                <option value="vi-VN">越南语</option>
+              </select>
+            </div>
+
+            <div class="settings-card">
+              <h2 data-i18n="settings.role">使用模式</h2>
+              <div id="role-options" class="segmented">
+                <button type="button" data-role-option="elder" data-i18n="role.elder">我是老人</button>
+                <button type="button" data-role-option="family" data-i18n="role.family">我是家属</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h2 data-i18n="settings.sosMode">求助按钮</h2>
+              <label class="switch-row" for="longpress-toggle">
+                <span>
+                  <strong data-i18n="settings.longpress">长按 2 秒发送</strong>
+                  <small data-i18n="settings.longpressHint">防止误触；关闭时使用 5 秒倒计时。</small>
+                </span>
+                <input id="longpress-toggle" type="checkbox" />
+              </label>
+            </div>
+
+            <div class="settings-card">
+              <h2 data-i18n="settings.demo">演示数据</h2>
+              <label class="switch-row" for="demo-toggle">
+                <span>
+                  <strong data-i18n="settings.demoOn">显示示例内容</strong>
+                  <small data-i18n="settings.demoHint">开启后不会连接真实网关，也不会真的通知家人。</small>
+                </span>
+                <input id="demo-toggle" type="checkbox" />
+              </label>
+            </div>
+
+            <div class="settings-card">
+              <h2 data-i18n="settings.gateway">网关地址</h2>
+              <label class="field-label" for="gateway-input" data-i18n="settings.gatewayLabel">
+                留空表示使用当前网页地址
+              </label>
+              <input id="gateway-input" class="field" type="url" inputmode="url" placeholder="ws://192.168.1.10:18789" />
+              <button id="gateway-save" class="action-button" type="button" data-i18n="settings.saveGateway">
+                保存并重连
+              </button>
+              <p class="helper-text" data-i18n="settings.gatewayHint">
+                浏览器不能直接访问 Home Assistant 的令牌；这里只填写 测试版 网关地址。
+              </p>
+            </div>
+
+            <div class="settings-card" id="install-card">
+              <h2 data-i18n="settings.install">添加到主屏幕</h2>
+              <p id="install-hint" class="helper-text" data-i18n="settings.installHint">
+                用手机浏览器打开后，选择“添加到主屏幕”，就能像 App 一样使用。
+              </p>
+              <button id="install-button" class="action-button hidden" type="button" data-i18n="settings.installButton">
+                安装到主屏幕
+              </button>
+            </div>
+
+            <div class="settings-card">
+              <h2 data-i18n="settings.about">关于</h2>
+              <p class="helper-text" data-i18n="settings.aboutBody">
+                这是 测试版 的手机端页面。真实数据由网关提供，本页面不保存任何密钥。
+              </p>
+              <button id="reset-button" class="danger-text-button" type="button" data-i18n="settings.reset">
+                清除本机设置
+              </button>
+            </div>
+          </section>
+        </main>
+
+        <nav class="bottom-nav" aria-label="主导航">
+          <button type="button" data-nav="home" class="bottom-nav-item active">
+            <svg class="icon"><use href="#i-home"></use></svg>
+            <span data-i18n="nav.home">首页</span>
+          </button>
+          <button type="button" data-nav="health" class="bottom-nav-item">
+            <svg class="icon"><use href="#i-heart"></use></svg>
+            <span data-i18n="nav.health">健康</span>
+          </button>
+          <button type="button" data-nav="family" class="bottom-nav-item">
+            <svg class="icon"><use href="#i-users"></use></svg>
+            <span data-i18n="nav.family">家人</span>
+          </button>
+          <button type="button" data-nav="settings" class="bottom-nav-item">
+            <svg class="icon"><use href="#i-settings"></use></svg>
+            <span data-i18n="nav.settings">我的</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div id="sos-overlay" class="sos-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sos-dialog-title">
+      <div class="sos-dialog">
+        <div id="sos-dialog-icon" class="sos-dialog-icon">
+          <svg class="icon"><use href="#i-sos"></use></svg>
+        </div>
+        <h2 id="sos-dialog-title">准备求助</h2>
+        <p id="sos-dialog-message" class="sos-dialog-message" aria-live="assertive"></p>
+        <div id="sos-countdown" class="sos-countdown">5</div>
+        <button id="sos-cancel" class="sos-cancel" type="button">取消</button>
+        <button id="sos-confirm" class="sos-confirm hidden" type="button">立即通知家人</button>
+        <button id="sos-retry" class="sos-confirm hidden" type="button">再试一次</button>
+        <a id="sos-call-link" class="sos-call-link hidden" href="tel:">拨打电话</a>
+        <button id="sos-close" class="sos-close hidden" type="button">关闭</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="card-viewer" class="card-viewer hidden" role="dialog" aria-modal="true" aria-labelledby="card-viewer-title">
+      <div class="card-viewer-dialog">
+        <img id="card-viewer-image" alt="" />
+        <div class="card-viewer-info">
+          <h2 id="card-viewer-title">--</h2>
+          <p id="card-viewer-meta">--</p>
+          <p id="card-viewer-notes">--</p>
+        </div>
+        <div class="card-viewer-actions">
+          <button id="card-zoom" class="card-viewer-button" type="button" data-i18n="card.zoomIn">放大</button>
+          <button id="card-viewer-close" class="card-viewer-button" type="button" data-i18n="card.close">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="noscript">需要启用 JavaScript 才能使用这个页面。</p>
+    </noscript>
+
+    <script src="i18n.js"></script>
+    <script src="mock-data.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
